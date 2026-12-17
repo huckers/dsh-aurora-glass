@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="ag-icon-sea" x1="6" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B3155"/>
+      <stop offset="0.52" stop-color="#071A35"/>
+      <stop offset="1" stop-color="#030A17"/>
+    </linearGradient>
+    <radialGradient id="ag-icon-aura" cx="0" cy="0" r="1" gradientTransform="translate(47 12) rotate(128) scale(38 33)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4CE5DA" stop-opacity="0.8"/>
+      <stop offset="0.6" stop-color="#268FFF" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#268FFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ag-icon-drop" x1="24" y1="14" x2="42" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B8F7FF"/>
+      <stop offset="0.38" stop-color="#62DCFF"/>
+      <stop offset="0.72" stop-color="#268FFF"/>
+      <stop offset="1" stop-color="#3DDBCF"/>
+    </linearGradient>
+    <linearGradient id="ag-icon-rim" x1="8" y1="4" x2="55" y2="61" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D7F6FF" stop-opacity="0.52"/>
+      <stop offset="0.45" stop-color="#87CFFF" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#62DCFF" stop-opacity="0.24"/>
+    </linearGradient>
+    <filter id="ag-icon-glow" x="10" y="8" width="44" height="50" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#ag-icon-sea)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="16.5" fill="url(#ag-icon-aura)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="16.25" fill="none" stroke="url(#ag-icon-rim)" stroke-width="1.5"/>
+  <path d="M32 10.8C32 10.8 16.8 27.4 16.8 38.1a15.2 15.2 0 0 0 30.4 0C47.2 27.4 32 10.8 32 10.8Z" fill="#268FFF" opacity="0.5" filter="url(#ag-icon-glow)"/>
+  <path d="M32 11.5C32 11.5 17.6 27.7 17.6 38a14.4 14.4 0 0 0 28.8 0C46.4 27.7 32 11.5 32 11.5Z" fill="url(#ag-icon-drop)"/>
+  <path d="M23.8 35.4a9.1 9.1 0 0 0 7.7 9" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="38.4" cy="38.6" r="3.5" fill="#FFFFFF" fill-opacity="0.22"/>
+  <circle cx="46.2" cy="16.8" r="1.6" fill="#C8FBFF"/>
+  <circle cx="50.3" cy="22.6" r="1" fill="#A6F4FF" fill-opacity="0.76"/>
+  <circle cx="17.6" cy="20.2" r="1" fill="#9FD9FF" fill-opacity="0.62"/>
+</svg>

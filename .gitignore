@@ -1,0 +1,11 @@
+# Local research, extracted app resources, QA captures and browser profiles
+.research/
+
+# Dependencies and incidental local output
+node_modules/
+*.log
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini

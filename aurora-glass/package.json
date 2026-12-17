@@ -1,0 +1,43 @@
+{
+  "name": "@local/dsh-ui-aurora-glass",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "渊光 Aurora Glass — deep-sea frosted glass theme for DeepSeek Harness, with six palettes and live glass opacity control.",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "src/client/*",
+    "scripts/*",
+    "test/*",
+    "docs/*"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-theme"
+      ]
+    }
+  }
+}

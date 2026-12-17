@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>渊光 ABYSS GLASS · 六套配色研究</title>
+<style>
+  :root {
+    --font-ui: "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    --font-num: "Bahnschrift", "Segoe UI", sans-serif;
+    --page-ink: #f1f7ff;
+    --page-muted: #8faac8;
+    --page-accent: #7be3ff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 1920px;
+    height: 1200px;
+    overflow: hidden;
+    color: var(--page-ink);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+    background:
+      radial-gradient(1000px 650px at 12% -4%, rgba(27, 102, 200, 0.27), transparent 65%),
+      radial-gradient(900px 650px at 91% 8%, rgba(24, 150, 172, 0.16), transparent 65%),
+      radial-gradient(1000px 760px at 54% 106%, rgba(52, 58, 155, 0.21), transparent 70%),
+      linear-gradient(145deg, #030711 0%, #050c18 54%, #040914 100%);
+  }
+  .page {
+    position: relative;
+    width: 1920px;
+    height: 1200px;
+    padding: 52px 72px 0;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image:
+      linear-gradient(rgba(137, 194, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(137, 194, 255, 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 52% 44%, #000 0%, rgba(0, 0, 0, 0.50) 48%, transparent 83%);
+    mask-image: radial-gradient(ellipse 75% 70% at 52% 44%, #000 0%, rgba(0, 0, 0, 0.50) 48%, transparent 83%);
+  }
+  .rings { position: absolute; z-index: -1; right: -230px; top: -330px; width: 880px; height: 880px; border-radius: 50%; border: 1px solid rgba(128, 203, 255, 0.085); pointer-events: none; }
+  .rings::before, .rings::after { content: ""; position: absolute; border-radius: 50%; border: 1px solid rgba(128, 203, 255, 0.07); }
+  .rings::before { inset: 100px; }
+  .rings::after { inset: 205px; }
+  .glow-orbit { position: absolute; z-index: -1; pointer-events: none; filter: blur(72px); border-radius: 50%; }
+  .glow-orbit.one { left: -180px; top: 180px; width: 520px; height: 520px; background: rgba(29, 109, 231, 0.17); }
+  .glow-orbit.two { right: -120px; bottom: -140px; width: 560px; height: 560px; background: rgba(30, 166, 186, 0.12); }
+
+  .page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; height: 28px; }
+  .eyebrow-mark {
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    color: #f4fdff;
+    background: linear-gradient(145deg, #2b8dff 0%, #3fc5f1 54%, #4ee5d3 100%);
+    box-shadow: 0 6px 18px rgba(35, 155, 246, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+  .eyebrow-mark svg { width: 15px; height: 15px; }
+  .eyebrow-en { font-family: var(--font-num); font-size: 11.5px; font-weight: 500; letter-spacing: 3.0px; color: #8bdcf6; }
+  .eyebrow-line { width: 24px; height: 1px; background: rgba(131, 199, 255, 0.26); }
+  .eyebrow-cn { font-size: 11.5px; font-weight: 500; letter-spacing: 1.1px; color: #819dbc; }
+  h1 {
+    margin: 15px 0 0;
+    font-size: 48px;
+    line-height: 60px;
+    font-weight: 620;
+    letter-spacing: 1.2px;
+    color: #f2f8ff;
+  }
+  h1 .shine {
+    background: linear-gradient(100deg, #e9f8ff 0%, #7ee6ff 48%, #71eedb 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub {
+    margin: 13px 0 0;
+    color: #91acc9;
+    font-size: 15px;
+    line-height: 25px;
+    font-weight: 400;
+    letter-spacing: 0.35px;
+  }
+  .sub b { color: #c1ddf3; font-weight: 500; }
+
+  .header-meta {
+    margin-top: 26px;
+    height: 72px;
+    padding: 0 27px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(19, 45, 78, 0.62) 0%, rgba(7, 24, 45, 0.56) 100%);
+    border: 1px solid rgba(143, 208, 255, 0.19);
+    box-shadow: 0 18px 46px rgba(0, 8, 22, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    backdrop-filter: blur(24px) saturate(150%);
+  }
+  .meta-item { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+  .meta-num {
+    color: #9be8ff;
+    font-family: var(--font-num);
+    font-size: 28px;
+    line-height: 32px;
+    font-weight: 550;
+    letter-spacing: 0.4px;
+    text-shadow: 0 0 20px rgba(92, 218, 255, 0.24);
+  }
+  .meta-num small { margin-left: 2px; font-size: 13px; font-weight: 500; color: #a8d9ef; letter-spacing: 0.3px; }
+  .meta-label { color: #8eaac8; font-size: 11.5px; letter-spacing: 0.65px; font-weight: 450; }
+  .meta-sep { width: 1px; height: 27px; background: linear-gradient(180deg, transparent, rgba(141, 202, 255, 0.22), transparent); }
+
+  .palette-grid {
+    margin-top: 29px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px 28px;
+  }
+  .palette-card {
+    position: relative;
+    height: 444px;
+    overflow: hidden;
+    border-radius: 27px;
+    background: linear-gradient(143deg, var(--b1) 0%, var(--b2) 100%);
+    border: 1px solid rgba(168, 213, 255, 0.155);
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.095);
+    isolation: isolate;
+  }
+  .palette-card.is-default {
+    border-color: rgba(var(--accent-rgb), 0.48);
+    box-shadow: 0 28px 66px rgba(0, 0, 0, 0.40), 0 0 48px rgba(var(--accent-rgb), 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+  .t-abyss {
+    --b1: #041323; --b2: #083362;
+    --glow1: 35, 143, 255; --glow2: 43, 224, 211; --glow3: 81, 88, 232;
+    --cta1: #268fff; --cta2: #4ce5da; --accent-rgb: 116, 230, 255; --accent: #7ee9ff;
+    --ink: 241, 248, 255; --surface: 6, 25, 47; --btn-ink: #03182a;
+  }
+  .t-aurora {
+    --b1: #03171e; --b2: #073f44;
+    --glow1: 15, 201, 168; --glow2: 103, 243, 201; --glow3: 26, 160, 220;
+    --cta1: #10c7a6; --cta2: #6cf3d0; --accent-rgb: 115, 244, 218; --accent: #73f4da;
+    --ink: 236, 255, 250; --surface: 5, 34, 40; --btn-ink: #031c19;
+  }
+  .t-nebula {
+    --b1: #0b0a24; --b2: #2b2466;
+    --glow1: 105, 98, 255; --glow2: 189, 114, 255; --glow3: 79, 199, 255;
+    --cta1: #6962ff; --cta2: #bd72ff; --accent-rgb: 184, 176, 255; --accent: #b8b0ff;
+    --ink: 246, 242, 255; --surface: 18, 17, 52; --btn-ink: #100c2b;
+  }
+  .t-fog {
+    --b1: #0c1722; --b2: #2a4054;
+    --glow1: 108, 169, 213; --glow2: 193, 221, 240; --glow3: 75, 145, 190;
+    --cta1: #6ca9d5; --cta2: #c1ddf0; --accent-rgb: 194, 226, 247; --accent: #c2e2f7;
+    --ink: 243, 249, 253; --surface: 18, 31, 44; --btn-ink: #0b1a26;
+  }
+  .t-ember {
+    --b1: #071426; --b2: #172d4a;
+    --glow1: 255, 158, 68; --glow2: 255, 209, 109; --glow3: 59, 130, 246;
+    --cta1: #ff9e44; --cta2: #ffd16d; --accent-rgb: 255, 214, 144; --accent: #ffd690;
+    --ink: 255, 246, 232; --surface: 14, 27, 46; --btn-ink: #2b1604;
+  }
+  .t-crimson {
+    --b1: #150e26; --b2: #321c45;
+    --glow1: 255, 95, 150; --glow2: 255, 152, 126; --glow3: 154, 107, 255;
+    --cta1: #ff5f96; --cta2: #ff9a80; --accent-rgb: 255, 172, 194; --accent: #ffacc2;
+    --ink: 255, 240, 245; --surface: 30, 16, 42; --btn-ink: #2a0b1a;
+  }
+
+  .card-art { position: relative; height: 293px; overflow: hidden; }
+  .card-art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(var(--ink), 0.048) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(var(--ink), 0.048) 1px, transparent 1px);
+    background-size: 34px 34px;
+    -webkit-mask-image: radial-gradient(ellipse 82% 88% at 54% 46%, #000 0%, rgba(0, 0, 0, 0.55) 53%, transparent 100%);
+    mask-image: radial-gradient(ellipse 82% 88% at 54% 46%, #000 0%, rgba(0, 0, 0, 0.55) 53%, transparent 100%);
+  }
+  .art-glow { position: absolute; z-index: 0; pointer-events: none; border-radius: 50%; }
+  .art-glow.g1 {
+    width: 300px;
+    height: 280px;
+    left: -62px;
+    top: -105px;
+    background: radial-gradient(circle, rgba(var(--glow1), 0.95) 0%, rgba(var(--glow1), 0.44) 39%, transparent 70%);
+    filter: blur(16px);
+    opacity: 0.92;
+  }
+  .art-glow.g2 {
+    width: 310px;
+    height: 270px;
+    right: -74px;
+    bottom: -120px;
+    background: radial-gradient(circle, rgba(var(--glow2), 0.90) 0%, rgba(var(--glow2), 0.40) 39%, transparent 71%);
+    filter: blur(22px);
+    opacity: 0.86;
+  }
+  .art-glow.g3 {
+    width: 200px;
+    height: 160px;
+    left: 176px;
+    top: 82px;
+    background: radial-gradient(circle, rgba(var(--glow3), 0.62) 0%, transparent 69%);
+    filter: blur(38px);
+    opacity: 0.56;
+  }
+  .t-ember .art-glow.g3 { opacity: 0.34; }
+  .art-top {
+    position: absolute;
+    z-index: 3;
+    top: 19px;
+    left: 25px;
+    right: 25px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .art-number { display: flex; align-items: center; gap: 8px; color: rgba(var(--ink), 0.78); font-family: var(--font-num); font-size: 10.5px; font-weight: 500; letter-spacing: 2.1px; }
+  .art-number i { width: 16px; height: 1px; background: rgba(var(--accent-rgb), 0.72); box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.45); }
+  .art-badge {
+    height: 23px;
+    padding: 0 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 8px;
+    color: rgba(var(--ink), 0.87);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.45px;
+    background: rgba(var(--surface), 0.41);
+    border: 1px solid rgba(var(--ink), 0.16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .art-badge i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.82); }
+  .art-badge.mood { color: rgba(var(--ink), 0.70); background: rgba(var(--surface), 0.26); }
+
+  .mini-window {
+    position: absolute;
+    z-index: 2;
+    left: 32px;
+    right: 32px;
+    top: 62px;
+    height: 184px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(var(--surface), 0.63) 0%, rgba(var(--surface), 0.45) 100%);
+    border: 1px solid rgba(var(--ink), 0.205);
+    box-shadow: 0 24px 46px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    backdrop-filter: blur(24px) saturate(150%);
+  }
+  .mini-window::before {
+    content: "";
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    top: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(var(--ink), 0.46) 32%, rgba(var(--accent-rgb), 0.46) 67%, transparent);
+  }
+  .mini-top {
+    height: 35px;
+    flex: none;
+    padding: 0 10px 0 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(var(--surface), 0.24);
+    border-bottom: 1px solid rgba(var(--ink), 0.095);
+  }
+  .mini-brand { display: flex; align-items: center; gap: 6px; color: rgba(var(--ink), 0.94); font-size: 9.4px; font-weight: 650; letter-spacing: 0.05px; }
+  .mini-mark {
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    border-radius: 5px;
+    color: var(--btn-ink);
+    background: linear-gradient(145deg, var(--cta1) 0%, var(--cta2) 100%);
+    box-shadow: 0 4px 10px rgba(var(--glow1), 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  }
+  .mini-mark svg { width: 11px; height: 11px; }
+  .mini-brand small { margin-left: 1px; color: rgba(var(--ink), 0.52); font-family: var(--font-num); font-size: 6.7px; font-weight: 500; letter-spacing: 1.55px; }
+  .mini-appearance {
+    height: 23px;
+    padding: 0 8px 0 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 8px;
+    color: rgba(var(--ink), 0.76);
+    font-size: 7.8px;
+    font-weight: 500;
+    letter-spacing: 0.15px;
+    background: rgba(var(--surface), 0.43);
+    border: 1px solid rgba(var(--ink), 0.185);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+  .mini-appearance .swatch-orb { width: 15px; height: 15px; display: grid; place-items: center; border-radius: 5px; color: rgba(var(--ink), 0.95); background: linear-gradient(145deg, var(--cta1), var(--cta2)); }
+  .mini-appearance .swatch-orb svg { width: 9px; height: 9px; }
+  .mini-appearance b { color: var(--accent); font-weight: 600; }
+  .mini-appearance em { font-style: normal; color: rgba(var(--ink), 0.72); font-family: var(--font-num); font-size: 8px; letter-spacing: 0.25px; }
+  .mini-body { flex: 1; min-height: 0; display: flex; }
+  .mini-side {
+    width: 124px;
+    flex: none;
+    padding: 10px 8px;
+    background: rgba(1, 10, 22, 0.28);
+    border-right: 1px solid rgba(var(--ink), 0.075);
+  }
+  .mini-new {
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border-radius: 8px;
+    color: var(--btn-ink);
+    font-size: 8.2px;
+    font-weight: 650;
+    letter-spacing: 0.2px;
+    background: linear-gradient(135deg, var(--cta1) 0%, var(--cta2) 100%);
+    box-shadow: 0 6px 14px rgba(var(--glow1), 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  }
+  .mini-new b { font-family: var(--font-num); font-size: 11px; font-weight: 500; margin-top: -1px; }
+  .mini-rows { margin-top: 9px; display: flex; flex-direction: column; gap: 4px; }
+  .mini-row {
+    height: 21px;
+    padding: 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 6px;
+    color: rgba(var(--ink), 0.54);
+    font-size: 7.7px;
+    font-weight: 450;
+    letter-spacing: 0.15px;
+    white-space: nowrap;
+  }
+  .mini-row i { width: 6px; height: 6px; flex: none; border-radius: 2px; border: 1px solid currentColor; opacity: 0.8; }
+  .mini-row.active { color: rgba(var(--ink), 0.92); background: rgba(var(--accent-rgb), 0.145); border: 1px solid rgba(var(--accent-rgb), 0.21); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055); font-weight: 500; }
+  .mini-row.active i { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.55); opacity: 1; }
+  .mini-row b { width: 4px; height: 4px; margin-left: auto; border-radius: 50%; background: var(--accent); box-shadow: 0 0 7px rgba(var(--accent-rgb), 0.75); }
+  .mini-chat { flex: 1; min-width: 0; padding: 10px 12px 9px; display: flex; flex-direction: column; }
+  .mini-user {
+    align-self: flex-end;
+    padding: 5px 9px;
+    border-radius: 9px 9px 3px 9px;
+    color: rgba(var(--ink), 0.95);
+    font-size: 8.2px;
+    line-height: 12px;
+    font-weight: 450;
+    letter-spacing: 0.15px;
+    white-space: nowrap;
+    background: rgba(var(--accent-rgb), 0.155);
+    border: 1px solid rgba(var(--accent-rgb), 0.225);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .mini-reply { margin-top: 7px; display: flex; align-items: flex-start; gap: 5px; }
+  .mini-reply-orb {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    margin-top: 1px;
+    border-radius: 5px;
+    background: conic-gradient(from 30deg, var(--cta1), var(--cta2), var(--accent), var(--cta1));
+    box-shadow: 0 0 9px rgba(var(--glow1), 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  .mini-reply p { margin: 0; color: rgba(var(--ink), 0.76); font-size: 8.1px; line-height: 16px; font-weight: 400; letter-spacing: 0.15px; white-space: nowrap; }
+  .mini-reply strong { color: var(--accent); font-weight: 600; }
+  .mini-input {
+    margin-top: auto;
+    height: 29px;
+    padding: 0 4px 0 9px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 9px;
+    color: rgba(var(--ink), 0.45);
+    font-size: 7.8px;
+    letter-spacing: 0.15px;
+    white-space: nowrap;
+    background: rgba(var(--ink), 0.065);
+    border: 1px solid rgba(var(--ink), 0.145);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  }
+  .mini-send {
+    margin-left: auto;
+    width: 21px;
+    height: 21px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    color: var(--btn-ink);
+    background: linear-gradient(140deg, var(--cta1), var(--cta2));
+    box-shadow: 0 3px 8px rgba(var(--glow1), 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  .mini-send svg { width: 10px; height: 10px; stroke-width: 2.1; }
+
+  .palette-info {
+    position: relative;
+    height: 149px;
+    padding: 17px 24px 16px;
+    background: linear-gradient(180deg, rgba(var(--surface), 0.34) 0%, rgba(var(--surface), 0.63) 100%);
+    border-top: 1px solid rgba(var(--ink), 0.095);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  }
+  .info-head { display: flex; align-items: center; justify-content: space-between; }
+  .info-name-wrap { display: flex; align-items: baseline; gap: 11px; }
+  .palette-name { color: rgba(var(--ink), 0.97); font-size: 25px; line-height: 32px; font-weight: 620; letter-spacing: 1.2px; }
+  .palette-en { color: rgba(var(--accent-rgb), 0.82); font-family: var(--font-num); font-size: 10px; font-weight: 500; letter-spacing: 2.5px; }
+  .mood-tag {
+    height: 23px;
+    padding: 0 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 8px;
+    color: rgba(var(--ink), 0.68);
+    font-size: 10px;
+    font-weight: 450;
+    letter-spacing: 0.45px;
+    background: rgba(var(--ink), 0.055);
+    border: 1px solid rgba(var(--ink), 0.105);
+  }
+  .mood-tag i { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); opacity: 0.9; }
+  .palette-desc { margin: 5px 0 0; color: rgba(var(--ink), 0.655); font-size: 12.4px; line-height: 20px; font-weight: 400; letter-spacing: 0.28px; white-space: nowrap; }
+  .swatches { margin-top: 11px; display: flex; align-items: center; gap: 17px; }
+  .swatch { display: inline-flex; align-items: center; gap: 6px; color: rgba(var(--ink), 0.62); font-family: var(--font-num); font-size: 10.2px; font-weight: 400; letter-spacing: 0.6px; }
+  .swatch i { width: 11px; height: 11px; flex: none; border-radius: 50%; background: var(--dot); border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 5px rgba(0, 0, 0, 0.22); }
+
+  .page-foot {
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #617e9d;
+    font-family: var(--font-num);
+    font-size: 9.3px;
+    font-weight: 400;
+    letter-spacing: 1.55px;
+  }
+  .page-foot .foot-left { display: flex; align-items: center; gap: 9px; }
+  .page-foot i { width: 14px; height: 1px; background: rgba(124, 190, 245, 0.36); }
+  .page-foot .foot-right { display: flex; align-items: center; gap: 9px; color: #708ba8; letter-spacing: 0.9px; font-family: var(--font-ui); font-size: 10px; }
+  .page-foot .foot-right::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #60e7d2; box-shadow: 0 0 9px rgba(96, 231, 210, 0.7); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <defs>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.8c3.6 4.5 6.4 7.45 6.2 10.95-.2 3.7-2.75 6.35-6.2 6.35s-6-2.65-6.2-6.35C5.6 10.25 8.4 7.3 12 2.8Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+<div class="page">
+  <div class="rings"></div>
+  <div class="glow-orbit one"></div>
+  <div class="glow-orbit two"></div>
+
+  <header class="page-head">
+    <div class="title-block">
+      <div class="eyebrow">
+        <span class="eyebrow-mark"><svg><use href="#i-drop"/></svg></span>
+        <span class="eyebrow-en">ABYSS GLASS</span>
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-cn">DSH 毛玻璃主题 · 配色研究</span>
+      </div>
+      <h1><span class="shine">渊光</span> · 六种深海玻璃气质</h1>
+      <p class="sub">同一套克制的磨砂材质，换一束光的颜色。<b>默认推荐「深渊蓝」</b>，其余五套作为可选气氛。</p>
+    </div>
+    <div class="header-meta" aria-label="设计参数">
+      <div class="meta-item"><span class="meta-num">06</span><span class="meta-label">套可选色板</span></div>
+      <span class="meta-sep"></span>
+      <div class="meta-item"><span class="meta-num">40–90<small>%</small></span><span class="meta-label">玻璃不透明度</span></div>
+      <span class="meta-sep"></span>
+      <div class="meta-item"><span class="meta-num">28<small>px</small></span><span class="meta-label">背景模糊</span></div>
+    </div>
+  </header>
+
+  <main class="palette-grid">
+    <!-- 01 Abyss -->
+    <article class="palette-card t-abyss is-default">
+      <div class="card-art">
+        <div class="art-glow g1"></div><div class="art-glow g2"></div><div class="art-glow g3"></div>
+        <div class="art-top"><span class="art-number">01 / 06<i></i>RECOMMENDED</span><span class="art-badge"><i></i>默认推荐</span></div>
+        <div class="mini-window">
+          <div class="mini-top">
+            <div class="mini-brand"><span class="mini-mark"><svg><use href="#i-drop"/></svg></span>DeepSeek<small>HARNESS</small></div>
+            <div class="mini-appearance"><span class="swatch-orb"><svg><use href="#i-drop"/></svg></span>外观 · <b>深渊蓝</b><em>68%</em></div>
+          </div>
+          <div class="mini-body">
+            <div class="mini-side">
+              <div class="mini-new"><b>＋</b>新建会话</div>
+              <div class="mini-rows">
+                <div class="mini-row active"><i></i>深海琉璃 · 预览<b></b></div>
+                <div class="mini-row"><i></i>插件配置文档</div>
+                <div class="mini-row"><i></i>对话视图布局</div>
+              </div>
+            </div>
+            <div class="mini-chat">
+              <div class="mini-user">把界面换成深海蓝毛玻璃。</div>
+              <div class="mini-reply"><span class="mini-reply-orb"></span><p>可以，让光从磨砂玻璃后<strong>透出来</strong>。</p></div>
+              <div class="mini-input">给 DeepSeek 发送消息…<span class="mini-send"><svg><use href="#i-arrow"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="palette-info">
+        <div class="info-head"><div class="info-name-wrap"><span class="palette-name">深渊蓝</span><span class="palette-en">ABYSS</span></div><span class="mood-tag"><i></i>冷静 · 可靠</span></div>
+        <p class="palette-desc">深海蓝底上的冰蓝与青色折射，最贴近“深蓝科技感”的第一印象。</p>
+        <div class="swatches">
+          <span class="swatch"><i style="--dot:#0a2747"></i>#0A2747</span>
+          <span class="swatch"><i style="--dot:#268fff"></i>#268FFF</span>
+          <span class="swatch"><i style="--dot:#4ce5da"></i>#4CE5DA</span>
+          <span class="swatch"><i style="--dot:#e7f2ff"></i>#E7F2FF</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 Aurora -->
+    <article class="palette-card t-aurora">
+      <div class="card-art">
+        <div class="art-glow g1"></div><div class="art-glow g2"></div><div class="art-glow g3"></div>
+        <div class="art-top"><span class="art-number">02 / 06<i></i>COOL & FRESH</span><span class="art-badge mood"><i></i>清冷 · 灵动</span></div>
+        <div class="mini-window">
+          <div class="mini-top">
+            <div class="mini-brand"><span class="mini-mark"><svg><use href="#i-drop"/></svg></span>DeepSeek<small>HARNESS</small></div>
+            <div class="mini-appearance"><span class="swatch-orb"><svg><use href="#i-drop"/></svg></span>外观 · <b>极光青</b><em>68%</em></div>
+          </div>
+          <div class="mini-body">
+            <div class="mini-side">
+              <div class="mini-new"><b>＋</b>新建会话</div>
+              <div class="mini-rows">
+                <div class="mini-row active"><i></i>深海琉璃 · 预览<b></b></div>
+                <div class="mini-row"><i></i>插件配置文档</div>
+                <div class="mini-row"><i></i>对话视图布局</div>
+              </div>
+            </div>
+            <div class="mini-chat">
+              <div class="mini-user">把界面换成深海蓝毛玻璃。</div>
+              <div class="mini-reply"><span class="mini-reply-orb"></span><p>可以，让光从磨砂玻璃后<strong>透出来</strong>。</p></div>
+              <div class="mini-input">给 DeepSeek 发送消息…<span class="mini-send"><svg><use href="#i-arrow"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="palette-info">
+        <div class="info-head"><div class="info-name-wrap"><span class="palette-name">极光青</span><span class="palette-en">AURORA</span></div><span class="mood-tag"><i></i>清冷 · 灵动</span></div>
+        <p class="palette-desc">深青色底与极光绿高光，像夜航时掠过舷窗的极光，清新而克制。</p>
+        <div class="swatches">
+          <span class="swatch"><i style="--dot:#0a3a40"></i>#0A3A40</span>
+          <span class="swatch"><i style="--dot:#10c7a6"></i>#10C7A6</span>
+          <span class="swatch"><i style="--dot:#6cf3d0"></i>#6CF3D0</span>
+          <span class="swatch"><i style="--dot:#e8fff9"></i>#E8FFF9</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 Nebula -->
+    <article class="palette-card t-nebula">
+      <div class="card-art">
+        <div class="art-glow g1"></div><div class="art-glow g2"></div><div class="art-glow g3"></div>
+        <div class="art-top"><span class="art-number">03 / 06<i></i>DREAMY & DEEP</span><span class="art-badge mood"><i></i>梦幻 · 深邃</span></div>
+        <div class="mini-window">
+          <div class="mini-top">
+            <div class="mini-brand"><span class="mini-mark"><svg><use href="#i-drop"/></svg></span>DeepSeek<small>HARNESS</small></div>
+            <div class="mini-appearance"><span class="swatch-orb"><svg><use href="#i-drop"/></svg></span>外观 · <b>星云紫</b><em>68%</em></div>
+          </div>
+          <div class="mini-body">
+            <div class="mini-side">
+              <div class="mini-new"><b>＋</b>新建会话</div>
+              <div class="mini-rows">
+                <div class="mini-row active"><i></i>深海琉璃 · 预览<b></b></div>
+                <div class="mini-row"><i></i>插件配置文档</div>
+                <div class="mini-row"><i></i>对话视图布局</div>
+              </div>
+            </div>
+            <div class="mini-chat">
+              <div class="mini-user">把界面换成深海蓝毛玻璃。</div>
+              <div class="mini-reply"><span class="mini-reply-orb"></span><p>可以，让光从磨砂玻璃后<strong>透出来</strong>。</p></div>
+              <div class="mini-input">给 DeepSeek 发送消息…<span class="mini-send"><svg><use href="#i-arrow"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="palette-info">
+        <div class="info-head"><div class="info-name-wrap"><span class="palette-name">星云紫</span><span class="palette-en">NEBULA</span></div><span class="mood-tag"><i></i>梦幻 · 深邃</span></div>
+        <p class="palette-desc">靛紫底色里浮着星云般的蓝紫辉光，适合更有想象力的夜间工作台。</p>
+        <div class="swatches">
+          <span class="swatch"><i style="--dot:#211b54"></i>#211B54</span>
+          <span class="swatch"><i style="--dot:#6962ff"></i>#6962FF</span>
+          <span class="swatch"><i style="--dot:#bd72ff"></i>#BD72FF</span>
+          <span class="swatch"><i style="--dot:#f1edff"></i>#F1EDFF</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 Fog -->
+    <article class="palette-card t-fog">
+      <div class="card-art">
+        <div class="art-glow g1"></div><div class="art-glow g2"></div><div class="art-glow g3"></div>
+        <div class="art-top"><span class="art-number">04 / 06<i></i>QUIET & MINERAL</span><span class="art-badge mood"><i></i>安静 · 克制</span></div>
+        <div class="mini-window">
+          <div class="mini-top">
+            <div class="mini-brand"><span class="mini-mark"><svg><use href="#i-drop"/></svg></span>DeepSeek<small>HARNESS</small></div>
+            <div class="mini-appearance"><span class="swatch-orb"><svg><use href="#i-drop"/></svg></span>外观 · <b>雾海蓝</b><em>68%</em></div>
+          </div>
+          <div class="mini-body">
+            <div class="mini-side">
+              <div class="mini-new"><b>＋</b>新建会话</div>
+              <div class="mini-rows">
+                <div class="mini-row active"><i></i>深海琉璃 · 预览<b></b></div>
+                <div class="mini-row"><i></i>插件配置文档</div>
+                <div class="mini-row"><i></i>对话视图布局</div>
+              </div>
+            </div>
+            <div class="mini-chat">
+              <div class="mini-user">把界面换成深海蓝毛玻璃。</div>
+              <div class="mini-reply"><span class="mini-reply-orb"></span><p>可以，让光从磨砂玻璃后<strong>透出来</strong>。</p></div>
+              <div class="mini-input">给 DeepSeek 发送消息…<span class="mini-send"><svg><use href="#i-arrow"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="palette-info">
+        <div class="info-head"><div class="info-name-wrap"><span class="palette-name">雾海蓝</span><span class="palette-en">FOG</span></div><span class="mood-tag"><i></i>安静 · 克制</span></div>
+        <p class="palette-desc">低饱和的雾蓝与矿物灰，削弱霓虹感，适合长时间专注与阅读。</p>
+        <div class="swatches">
+          <span class="swatch"><i style="--dot:#213649"></i>#213649</span>
+          <span class="swatch"><i style="--dot:#6ca9d5"></i>#6CA9D5</span>
+          <span class="swatch"><i style="--dot:#c1ddf0"></i>#C1DDF0</span>
+          <span class="swatch"><i style="--dot:#f0f6fb"></i>#F0F6FB</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 Ember -->
+    <article class="palette-card t-ember">
+      <div class="card-art">
+        <div class="art-glow g1"></div><div class="art-glow g2"></div><div class="art-glow g3"></div>
+        <div class="art-top"><span class="art-number">05 / 06<i></i>WARM CONTRAST</span><span class="art-badge mood"><i></i>温暖 · 反差</span></div>
+        <div class="mini-window">
+          <div class="mini-top">
+            <div class="mini-brand"><span class="mini-mark"><svg><use href="#i-drop"/></svg></span>DeepSeek<small>HARNESS</small></div>
+            <div class="mini-appearance"><span class="swatch-orb"><svg><use href="#i-drop"/></svg></span>外观 · <b>暮光金</b><em>68%</em></div>
+          </div>
+          <div class="mini-body">
+            <div class="mini-side">
+              <div class="mini-new"><b>＋</b>新建会话</div>
+              <div class="mini-rows">
+                <div class="mini-row active"><i></i>深海琉璃 · 预览<b></b></div>
+                <div class="mini-row"><i></i>插件配置文档</div>
+                <div class="mini-row"><i></i>对话视图布局</div>
+              </div>
+            </div>
+            <div class="mini-chat">
+              <div class="mini-user">把界面换成深海蓝毛玻璃。</div>
+              <div class="mini-reply"><span class="mini-reply-orb"></span><p>可以，让光从磨砂玻璃后<strong>透出来</strong>。</p></div>
+              <div class="mini-input">给 DeepSeek 发送消息…<span class="mini-send"><svg><use href="#i-arrow"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="palette-info">
+        <div class="info-head"><div class="info-name-wrap"><span class="palette-name">暮光金</span><span class="palette-en">EMBER</span></div><span class="mood-tag"><i></i>温暖 · 反差</span></div>
+        <p class="palette-desc">在深蓝底色上点一盏琥珀色的灯，冷暖对照让重点操作更醒目。</p>
+        <div class="swatches">
+          <span class="swatch"><i style="--dot:#142742"></i>#142742</span>
+          <span class="swatch"><i style="--dot:#ff9e44"></i>#FF9E44</span>
+          <span class="swatch"><i style="--dot:#ffd16d"></i>#FFD16D</span>
+          <span class="swatch"><i style="--dot:#fff4e3"></i>#FFF4E3</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 06 Crimson -->
+    <article class="palette-card t-crimson">
+      <div class="card-art">
+        <div class="art-glow g1"></div><div class="art-glow g2"></div><div class="art-glow g3"></div>
+        <div class="art-top"><span class="art-number">06 / 06<i></i>SYNTH & VIVID</span><span class="art-badge mood"><i></i>鲜明 · 未来</span></div>
+        <div class="mini-window">
+          <div class="mini-top">
+            <div class="mini-brand"><span class="mini-mark"><svg><use href="#i-drop"/></svg></span>DeepSeek<small>HARNESS</small></div>
+            <div class="mini-appearance"><span class="swatch-orb"><svg><use href="#i-drop"/></svg></span>外观 · <b>落霞红</b><em>68%</em></div>
+          </div>
+          <div class="mini-body">
+            <div class="mini-side">
+              <div class="mini-new"><b>＋</b>新建会话</div>
+              <div class="mini-rows">
+                <div class="mini-row active"><i></i>深海琉璃 · 预览<b></b></div>
+                <div class="mini-row"><i></i>插件配置文档</div>
+                <div class="mini-row"><i></i>对话视图布局</div>
+              </div>
+            </div>
+            <div class="mini-chat">
+              <div class="mini-user">把界面换成深海蓝毛玻璃。</div>
+              <div class="mini-reply"><span class="mini-reply-orb"></span><p>可以，让光从磨砂玻璃后<strong>透出来</strong>。</p></div>
+              <div class="mini-input">给 DeepSeek 发送消息…<span class="mini-send"><svg><use href="#i-arrow"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="palette-info">
+        <div class="info-head"><div class="info-name-wrap"><span class="palette-name">落霞红</span><span class="palette-en">CRIMSON</span></div><span class="mood-tag"><i></i>鲜明 · 未来</span></div>
+        <p class="palette-desc">暮色靛紫与珊瑚粉的碰撞，带一点霓虹的未来感，个性最鲜明。</p>
+        <div class="swatches">
+          <span class="swatch"><i style="--dot:#2a193f"></i>#2A193F</span>
+          <span class="swatch"><i style="--dot:#ff5f96"></i>#FF5F96</span>
+          <span class="swatch"><i style="--dot:#ff9a80"></i>#FF9A80</span>
+          <span class="swatch"><i style="--dot:#ffedf2"></i>#FFEDF2</span>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="page-foot">
+    <span class="foot-left"><i></i>DSH · UI THEME STUDY / 01 · VISUAL CONCEPT ONLY</span>
+    <span class="foot-right">所有色板使用同一套材质与可读性规则</span>
+  </footer>
+</div>
+<script>
+  window.addEventListener('load', () => {
+    const cards = [...document.querySelectorAll('.palette-card')];
+    const rect = el => { const r = el.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), right: Math.round(r.right), bottom: Math.round(r.bottom) }; };
+    const textOverflow = [...document.querySelectorAll('.palette-card *')].filter(el => el.children.length === 0 && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)).map(el => el.className + ':' + el.textContent.trim().slice(0, 12));
+    const outside = [...document.querySelectorAll('.palette-card')].flatMap((card, index) => {
+      const cr = card.getBoundingClientRect();
+      return [...card.querySelectorAll('.mini-window, .art-top, .palette-info, .palette-desc, .swatches')].filter(el => {
+        const r = el.getBoundingClientRect();
+        return r.left < cr.left - 0.5 || r.right > cr.right + 0.5 || r.top < cr.top - 0.5 || r.bottom > cr.bottom + 0.5;
+      }).map(el => index + ':' + el.className);
+    });
+    const report = { page: rect(document.querySelector('.page')), cards: cards.map(rect), footer: rect(document.querySelector('.page-foot')), qa: { textOverflow, outside } };
+    document.documentElement.setAttribute('data-qa', JSON.stringify(report));
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>渊光 Aurora Glass · 实机样式自测台</title>
+<style>
+  /* A stand-in for DSH's own layout around our real plugin bundle. None of
+     this mock styling is part of the plugin or shipped in the package. */
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; overflow: hidden; }
+  .mP3x-q_frame { position: relative; display: flex; width: 100vw; height: 100vh; overflow: hidden; }
+  .mP3x-q_sidebarCol { width: 264px; flex: none; height: 100%; overflow: hidden; }
+  .wtg9ga_root { display: flex; flex-direction: column; height: 100%; padding: 18px 12px; gap: 14px; }
+  .mock-brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 10px; color: #eff7ff; font-weight: 650; font-size: 15px; letter-spacing: .02em; }
+  .mock-brand i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; font-style: normal; background: linear-gradient(145deg, #268fff, #4ce5da); color: #031321; font-weight: 800; box-shadow: 0 0 22px rgba(76,229,218,.25); }
+  .wtg9ga_newSession { display: flex; align-items: center; width: 100%; height: 42px; padding: 0 12px; border-radius: 10px; background: transparent; color: #eaf4ff; border: 0; font: inherit; font-size: 13px; }
+  .wtg9ga_newSessionRow { display: flex; align-items: center; width: 100%; }
+  .wtg9ga_newSessionContent { display: flex; align-items: center; gap: 10px; }
+  .wtg9ga_newSessionLabel { font-weight: 600; }
+  .wtg9ga_newSessionShortcut { margin-left: auto; opacity: .5; }
+  .mock-section { margin: 6px 8px 0; color: #7e9dbb; font-size: 11px; letter-spacing: .12em; }
+  .mock-session { display: flex; align-items: center; height: 38px; gap: 9px; padding: 0 10px; color: #c8dcef; font-size: 13px; }
+  .mock-folder { display: inline-block; width: 15px; height: 11px; border-radius: 3px; background: rgba(120,185,240,.4); position: relative; }
+  .mock-folder::before { content: ""; position: absolute; width: 7px; height: 3px; top: -2px; left: 1px; border-radius: 2px 2px 0 0; background: rgba(120,185,240,.62); }
+  .wtg9ga_folderActive { background: #8af8e0; }
+  .mock-side-footer { margin-top: auto; display: flex; align-items: center; gap: 9px; padding: 10px 8px; color: #93adc7; font-size: 12px; }
+  .mock-avatar { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, rgba(38,143,255,.4), rgba(76,229,218,.3)); border: 1px solid rgba(160,220,255,.3); display: grid; place-items: center; color: #f3f9ff; font-size: 11px; }
+  .mP3x-q_centerCol { position: relative; flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+  .an3WzG_root { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  .an3WzG_header { display: flex; align-items: center; flex: none; height: 56px; padding: 0 20px; gap: 16px; border-bottom: 1px solid rgba(158,196,230,.12); }
+  .an3WzG_headerLeading { display: flex; align-items: center; }
+  .an3WzG_headerLeading::before { content: "新会话"; color: #eaf4ff; font-size: 14px; font-weight: 600; }
+  .an3WzG_titleRow { min-width: 0; }
+  .an3WzG_scrollBody { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: 8vh 30px 20px; }
+  .mock-hero { text-align: center; color: #f1f8ff; max-width: 720px; }
+  .mock-kicker { display: inline-flex; align-items: center; gap: 8px; color: #8fe9e2; letter-spacing: .16em; font-size: 11px; font-weight: 600; margin-bottom: 18px; }
+  .mock-kicker::before, .mock-kicker::after { content: ""; width: 25px; height: 1px; background: linear-gradient(90deg, transparent, rgba(98,220,255,.7)); }
+  .mock-kicker::after { transform: rotate(180deg); }
+  .mock-hero h1 { margin: 0; font-size: clamp(30px, 3.3vw, 46px); line-height: 1.28; font-weight: 560; letter-spacing: .03em; text-shadow: 0 4px 30px rgba(56,150,255,.28); }
+  .mock-hero h1 span { color: #76e8ee; }
+  .mock-hero p { margin: 18px 0 0; color: #9bb9d5; font-size: 14px; line-height: 1.9; letter-spacing: .025em; }
+  .mock-suggestions { display: flex; justify-content: center; gap: 10px; margin-top: 32px; flex-wrap: wrap; }
+  .mock-suggestion { padding: 9px 14px; font-size: 12px; color: #bed6ed; border-radius: 100px; border: 1px solid rgba(154,213,255,.12); background: rgba(10,31,54,.34); }
+  .mock-suggestion b { color: #6fe6e0; font-weight: 500; margin-right: 6px; }
+  .mock-spacer { flex: 1; min-height: 20px; }
+  .an3WzG_composerSeat { flex: none; width: 100%; padding: 0 22px 24px; display: flex; justify-content: center; }
+  .GRgSLq_root { width: min(770px, 100%); display: flex; flex-direction: column; align-items: stretch; gap: 7px; }
+  .GRgSLq_card { border-radius: 20px; padding: 13px 14px 12px; display: flex; flex-direction: column; gap: 11px; }
+  .mock-input-placeholder { height: 46px; display: flex; align-items: center; color: #8faeca; font-size: 14px; padding: 0 5px; letter-spacing: .015em; }
+  .mock-input-placeholder::after { content: ""; display: inline-block; width: 1.5px; height: 17px; margin-left: 4px; background: #6fdcf1; opacity: .8; box-shadow: 0 0 8px #62dcff; }
+  .GRgSLq_tools { display: flex; align-items: center; gap: 8px; }
+  .mock-tool { height: 32px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px; border-radius: 10px; color: #b8d1e8; font-size: 12px; background: rgba(140,201,255,.06); border: 1px solid rgba(146,209,255,.1); }
+  .GRgSLq_add { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 21px; line-height: 1; padding: 0 0 2px; border: 0; font-family: inherit; }
+  .mock-tools-spacer { width: 3px; }
+  .mock-model { margin-right: auto; color: #8faeca; font-size: 12px; display: inline-flex; gap: 6px; align-items: center; padding-left: 4px; }
+  .mock-model b { width: 6px; height: 6px; border-radius: 50%; background: #4ce5da; box-shadow: 0 0 8px rgba(76,229,218,.8); }
+  .GRgSLq_primary { width: 32px; height: 32px; border-radius: 50%; border: 0; display: grid; place-items: center; padding: 0; }
+  .GRgSLq_primary svg { width: 16px; height: 16px; }
+  .GRgSLq_dock { min-height: 22px; display: flex; align-items: center; justify-content: center; gap: 12px; color: #7f9ebc; font-size: 11px; }
+  .mock-dock-pill { padding: 3px 9px; border-radius: 100px; border: 1px solid rgba(160,220,255,.1); }
+  .mP3x-q_overlayLayer { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+
+  /* README showcase mode (`?readme=1`). The default page above stays the
+     neutral host used by the self-tests. This optional dressing illustrates
+     the measured Windows caption row: the real bundle still renders the
+     capsule and panel; only the host chrome below is simulated. */
+  .mock-titlebar, .mock-header-actions, .tb-new { display: none; }
+  html[data-windows-preview] body { background: #030A15; }
+  html[data-windows-preview] .mP3x-q_frame { height: 100vh; padding-top: 40px; }
+  html[data-windows-preview] .mP3x-q_sidebarCol { height: auto; }
+  html[data-windows-preview] .mP3x-q_centerCol { height: auto; }
+  html[data-windows-preview] .mock-titlebar {
+    position: fixed; inset: 0 0 auto 0; z-index: 75; height: 40px;
+    display: flex; align-items: center; overflow: hidden;
+    color: #D3E5F7; font-family: "Segoe UI Variable", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    background:
+      linear-gradient(90deg, rgba(3, 10, 21, 0.91) 0%, rgba(8, 24, 46, 0.60) 50%, rgba(3, 10, 21, 0.72) 100%);
+    border-bottom: 1px solid rgba(76, 229, 218, 0.13);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 8px 24px rgba(0, 4, 12, 0.22);
+    -webkit-backdrop-filter: blur(20px) saturate(125%); backdrop-filter: blur(20px) saturate(125%);
+  }
+  .tb-icon { position: absolute; top: 8px; width: 24px; height: 24px; display: grid; place-items: center; color: #A9C4DE; }
+  .tb-icon svg { width: 17px; height: 17px; display: block; }
+  .tb-toggle { left: 18px; }
+  .tb-new { left: 57px; }
+  html[data-windows-preview] .is-collapsed .tb-new { display: grid; }
+  .tb-menu { position: absolute; top: 0; height: 40px; display: flex; align-items: center; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #C8D8EA; }
+  .tb-menu.apps { left: var(--tb-menu-1, 66px); }
+  .tb-menu.edit { left: var(--tb-menu-2, 113px); }
+  .tb-win { position: absolute; right: 0; top: 0; height: 40px; display: flex; align-items: center; color: #9EB5CB; font-family: "Segoe UI Symbol", "Segoe UI", sans-serif; font-size: 12px; }
+  .tb-win span { width: 46px; height: 40px; display: grid; place-items: center; }
+  .tb-win .tb-close { font-size: 15px; color: #B2C6DA; }
+  html[data-windows-preview] .mock-header-actions { display: flex; margin-left: auto; align-items: center; gap: 8px; color: #AFC9E1; }
+  html[data-windows-preview] .is-collapsed .mP3x-q_sidebarCol { display: none; }
+  .mock-header-actions span { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: rgba(120, 184, 239, 0.065); border: 1px solid rgba(153, 212, 255, 0.13); }
+  .mock-header-actions svg { width: 15px; height: 15px; display: block; }
+  html[data-windows-preview] .mock-brand { align-items: center; gap: 9px; padding: 3px 8px 12px; }
+  .brand-whale { width: 31px; height: 25px; flex: none; display: grid; place-items: center; filter: drop-shadow(0 0 8px rgba(80, 183, 255, 0.44)); }
+  .brand-whale svg { width: 31px; height: 25px; display: block; }
+  .brand-stack { display: flex; flex-direction: column; gap: 2px; line-height: 1; padding-top: 1px; }
+  .brand-stack b { color: #F0F7FF; font-size: 18px; font-weight: 650; letter-spacing: -0.025em; }
+  .brand-stack small { color: #90B4D6; font-size: 7.7px; font-weight: 600; letter-spacing: 0.235em; padding-left: 1px; }
+</style>
+</head>
+<body>
+<div class="mock-titlebar" aria-hidden="true">
+  <span class="tb-icon tb-toggle"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><rect x="2.2" y="3" width="13.6" height="12" rx="2.4"/><path d="M7 3.1v11.8M10 7h3.4M10 10h2.3"/></svg></span>
+  <span class="tb-icon tb-new"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9 3.2v11.6M3.2 9h11.6"/></svg></span>
+  <span class="tb-menu apps">应用</span><span class="tb-menu edit">编辑</span>
+  <span class="tb-win"><span>─</span><span>▢</span><span class="tb-close">✕</span></span>
+</div>
+<div id="app" class="mP3x-q_frame">
+  <aside class="mP3x-q_sidebarCol">
+    <div class="wtg9ga_root">
+      <div class="mock-brand">
+        <span class="brand-whale" aria-hidden="true"><svg viewBox="0 0 36 26" fill="none"><defs><linearGradient id="whaleFill" x1="3" y1="20" x2="33" y2="4" gradientUnits="userSpaceOnUse"><stop stop-color="#42B8FF"/><stop offset=".52" stop-color="#5F91FF"/><stop offset="1" stop-color="#A9F1FF"/></linearGradient></defs><path fill="url(#whaleFill)" d="M2.4 10.3C5.1 4.8 11.8 2.7 18 4.7c3.5 1.1 6.3 3.3 8.3 5.9 2-.4 4.3-1.9 6.8-4.4-.6 3.3-1.8 5.6-3.7 7.1 1.1.2 2.3.1 3.6-.4-1.4 3.4-4.7 5.9-9.4 6.4-5 .5-8.5-.7-11.7-3.4-1.7-1.4-2.9-3-4.2-4.9-1.2-1.7-2.7-2.4-5.3-3.1-.9-.2-1.1-1.8 0-2z"/><path fill="#061528" d="M9.1 11.4c1.1-.8 2.8-.4 3.2.8-1.2.4-2.2.4-3.2-.8z"/><path fill="none" stroke="rgba(225,250,255,.65)" stroke-width=".8" stroke-linecap="round" d="M8.9 16.2c2.4 2.2 5.2 3.4 7.8 3.1"/></svg></span>
+        <span class="brand-stack"><b>deepseek</b><small>HARNESS</small></span>
+      </div>
+      <div class="wtg9ga_newSessionRow">
+        <button type="button" class="wtg9ga_newSession">
+          <span class="wtg9ga_newSessionContent"><span style="font-size:17px;line-height:1">＋</span><span class="wtg9ga_newSessionLabel">开启新对话</span></span>
+          <span class="wtg9ga_newSessionShortcut">⌘ N</span>
+        </button>
+      </div>
+      <div class="mock-section">工作区</div>
+      <div class="wtg9ga_sessionRow wtg9ga_selected"><span class="mock-folder wtg9ga_folderActive"></span><span>渊光 · 界面设计</span></div>
+      <div class="wtg9ga_sessionRow"><span class="mock-folder"></span><span>毛玻璃主题研究</span></div>
+      <div class="mock-section" style="margin-top:12px">今天的对话</div>
+      <div class="wtg9ga_sessionRow"><span style="opacity:.6">◈</span><span>深海蓝配色推演</span></div>
+      <div class="wtg9ga_sessionRow"><span style="opacity:.6">◈</span><span>光感与可读性平衡</span></div>
+      <div class="wtg9ga_sessionRow"><span style="opacity:.6">◈</span><span>为界面写一首短诗</span></div>
+      <div class="mock-side-footer"><span class="mock-avatar">探</span><span>本地工作区</span><span style="margin-left:auto">•••</span></div>
+    </div>
+  </aside>
+  <main class="mP3x-q_centerCol">
+    <div class="an3WzG_root">
+      <header class="an3WzG_header">
+        <div class="an3WzG_headerLeading" data-conversation-header-leading></div>
+        <div class="an3WzG_titleRow"></div>
+        <div class="mock-header-actions" aria-hidden="true">
+          <span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><rect x="2.5" y="3" width="13" height="12" rx="2.2"/><path d="M5.3 6.5h7.4M5.3 9h4.8M5.3 11.5h6"/></svg></span>
+          <span><svg viewBox="0 0 18 18" fill="currentColor"><circle cx="4" cy="9" r="1.1"/><circle cx="9" cy="9" r="1.1"/><circle cx="14" cy="9" r="1.1"/></svg></span>
+          <span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><rect x="2.3" y="3" width="13.4" height="12" rx="2.3"/><path d="M10.3 3.2v11.6M12.6 6.5h.8M12.6 9h.8"/></svg></span>
+        </div>
+      </header>
+      <div class="an3WzG_scrollBody">
+        <section class="mock-hero">
+          <div class="mock-kicker">ABYSS · AURORA GLASS</div>
+          <h1>让每一次思考，<br>都沉入<span>更澄澈的深蓝</span>。</h1>
+          <p>深海是安静的，光却从未停止流动。<br>今天，想和渊光一起构建什么？</p>
+          <div class="mock-suggestions">
+            <span class="mock-suggestion"><b>◈</b> 继续设计界面主题</span>
+            <span class="mock-suggestion"><b>◇</b> 整理今天的灵感</span>
+            <span class="mock-suggestion"><b>◈</b> 写一段清澈的代码</span>
+          </div>
+        </section>
+        <div class="mock-spacer"></div>
+        <div class="an3WzG_composerSeat" data-composer-seat data-conversation-region="composer">
+          <div class="GRgSLq_root">
+            <div class="GRgSLq_card" data-composer-card="true">
+              <div class="mock-input-placeholder">向渊光描述你的想法…</div>
+              <div class="GRgSLq_tools">
+                <button type="button" class="GRgSLq_add">＋</button>
+                <span class="mock-tool">◈ 自动</span>
+                <span class="mock-tool">▱ 深色玻璃</span>
+                <span class="mock-model"><b></b>DeepSeek Harness</span>
+                <button type="button" class="GRgSLq_primary" aria-label="发送"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12.5v-9M4 7l4-4 4 4"/></svg></button>
+              </div>
+            </div>
+            <div class="GRgSLq_dock" data-composer-dock="true"><span>上下文 12%</span><span>·</span><span class="mock-dock-pill">本地工作区</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div class="mP3x-q_overlayLayer" data-shell-overlay></div>
+</div>
+<pre id="results" hidden style="position:fixed;left:-9999px"></pre>
+<script>
+  window.addEventListener('error', event => { window.__pageError = String(event.message || event.error || 'window error'); });
+  window.addEventListener('unhandledrejection', event => { window.__pageError = String(event.reason || 'unhandled rejection'); });
+  window.__ModuleLoader__ = { load(definition) { window.__loadedDefinition = definition; } };
+</script>
+<script src="../client.js"></script>
+<script>
+/* Mini React-compatible renderer for the hooks this plugin actually uses.
+   It exercises the real built bundle and real DOM events, not a picture. */
+const instances = new Map();
+const effects = [];
+let currentInstance = null;
+let cursor = 0;
+let scheduled = false;
+let rendering = false;
+function schedule() {
+  if (scheduled) return;
+  scheduled = true;
+  queueMicrotask(() => { scheduled = false; render(); });
+}
+const MiniReact = {
+  createElement(type, props, ...children) {
+    return { type, props: { ...(props || {}), children: children.length === 0 ? props?.children : children.length === 1 ? children[0] : children } };
+  },
+  useState(initial) {
+    const instance = currentInstance;
+    const index = cursor++;
+    if (!(index in instance.hooks)) instance.hooks[index] = typeof initial === 'function' ? initial() : initial;
+    return [instance.hooks[index], action => {
+      const previous = instance.hooks[index];
+      const next = typeof action === 'function' ? action(previous) : action;
+      if (Object.is(previous, next)) return;
+      instance.hooks[index] = next;
+      schedule();
+    }];
+  },
+  useRef(initial) {
+    const instance = currentInstance;
+    const index = cursor++;
+    if (!(index in instance.hooks)) instance.hooks[index] = { current: initial };
+    return instance.hooks[index];
+  },
+  useEffect(effect, dependencies) {
+    const instance = currentInstance;
+    const index = cursor++;
+    const previous = instance.hooks[index];
+    if (previous && dependencies && previous.dependencies && dependencies.length === previous.dependencies.length
+      && dependencies.every((value, i) => Object.is(value, previous.dependencies[i]))) return;
+    if (previous && typeof previous.cleanup === 'function') previous.cleanup();
+    const hook = { dependencies, cleanup: undefined };
+    instance.hooks[index] = hook;
+    effects.push({ effect, hook });
+  },
+  useSyncExternalStore(subscribe, getSnapshot) {
+    const instance = currentInstance;
+    const index = cursor++;
+    if (!(index in instance.hooks)) {
+      instance.hooks[index] = true;
+      subscribe(() => schedule());
+    }
+    return getSnapshot();
+  },
+};
+const MiniReactDOM = {
+  createPortal(children, target) { return { __miniPortal: true, children, target }; },
+};
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const SVG_ATTRIBUTE_CASE = /^(?:viewBox|gradientUnits|gradientTransform|patternUnits|patternContentUnits|clipPathUnits|maskUnits|maskContentUnits|filterUnits|primitiveUnits|attributeName|baseFrequency|numOctaves|preserveAspectRatio|markerWidth|markerHeight|refX|refY|textLength|lengthAdjust)$/;
+function build(node, namespace = null) {
+  if (node === null || node === undefined || node === false || node === true) return document.createTextNode('');
+  if (typeof node === 'string' || typeof node === 'number') return document.createTextNode(String(node));
+  if (node.__miniPortal) {
+    for (const child of Array.isArray(node.children) ? node.children : [node.children]) {
+      const rendered = build(child, namespace);
+      rendered.setAttribute('data-mini-portal', 'true');
+      node.target.appendChild(rendered);
+    }
+    return document.createTextNode('');
+  }
+  if (Array.isArray(node)) {
+    const fragment = document.createDocumentFragment();
+    for (const child of node) fragment.appendChild(build(child, namespace));
+    return fragment;
+  }
+  if (typeof node.type === 'function') {
+    let instance = instances.get(node.type);
+    if (!instance) { instance = { hooks: [] }; instances.set(node.type, instance); }
+    const previousInstance = currentInstance;
+    const previousCursor = cursor;
+    currentInstance = instance;
+    cursor = 0;
+    const output = node.type(node.props || {});
+    const dom = build(output, namespace);
+    currentInstance = previousInstance;
+    cursor = previousCursor;
+    return dom;
+  }
+  if (node.type === 'svg') namespace = SVG_NS;
+  const element = namespace ? document.createElementNS(namespace, node.type) : document.createElement(node.type);
+  const props = node.props || {};
+  for (const [key, value] of Object.entries(props)) {
+    if (key === 'children' || key === 'key' || value === null || value === undefined) continue;
+    if (value === false && !key.startsWith('aria-') && !key.startsWith('data-')) continue;
+    if (key === 'ref') {
+      if (typeof value === 'object') value.current = element;
+      else if (typeof value === 'function') value(element);
+    } else if (key === 'className') element.className = value;
+    else if (key === 'style') {
+      for (const [property, styleValue] of Object.entries(value)) {
+        if (property.startsWith('--')) element.style.setProperty(property, String(styleValue));
+        else element.style[property] = String(styleValue);
+      }
+    } else if (key.startsWith('on') && typeof value === 'function') {
+      const eventName = key === 'onChange' ? 'input' : key.slice(2).toLowerCase();
+      element.addEventListener(eventName, value);
+    } else if (typeof value === 'boolean') {
+      if (key.startsWith('aria-') || key.startsWith('data-')) element.setAttribute(key, String(value));
+      else if (value) element.setAttribute(key, '');
+    } else {
+      const attribute = namespace === SVG_NS && key !== 'aria-hidden' && key !== 'focusable'
+        ? (SVG_ATTRIBUTE_CASE.test(key) ? key : key.replace(/^xlink:/, 'xlink:').replace(/[A-Z]/g, letter => '-' + letter.toLowerCase()))
+        : key;
+      element.setAttribute(attribute, value);
+    }
+  }
+  const children = props.children;
+  if (children !== undefined && children !== null) {
+    for (const child of Array.isArray(children) ? children : [children]) element.appendChild(build(child, namespace));
+  }
+  return element;
+}
+function render() {
+  if (rendering) return;
+  rendering = true;
+  effects.length = 0;
+  for (const portal of document.querySelectorAll('[data-mini-portal]')) portal.remove();
+  const next = build({ type: window.__rootComponent, props: {} });
+  const mount = document.getElementById('toolbar-mount');
+  mount.replaceChildren(next);
+  for (const { effect, hook } of effects) {
+    const cleanup = effect();
+    hook.cleanup = typeof cleanup === 'function' ? cleanup : undefined;
+  }
+  rendering = false;
+}
+
+/* A faithful little stand-in for the two DSH services this plugin consumes. */
+const stockThemes = new Map([['light', { id: 'light', colorScheme: 'light', tokens: {} }], ['dark', { id: 'dark', colorScheme: 'dark', tokens: {} }]]);
+const listeners = new Set();
+const registry = {
+  preference: 'dark',
+  getTheme() { return { preference: this.preference, active: stockThemes.get(this.preference), themes: [...stockThemes.values()] }; },
+  register(definition) {
+    if (stockThemes.has(definition.id) || definition.id === 'system') throw new Error('duplicate theme');
+    stockThemes.set(definition.id, Object.freeze({ ...definition }));
+    return () => {
+      if (!stockThemes.delete(definition.id)) return;
+      if (this.preference === definition.id) this.setTheme('system');
+    };
+  },
+  setTheme(id) {
+    if (id !== 'system' && !stockThemes.has(id)) throw new Error('unknown theme ' + id);
+    if (this.preference === id) return;
+    this.preference = id;
+    const active = stockThemes.get(id);
+    // Mirrors DSH layout's token writer for the active custom theme.
+    if (active) for (const [name, value] of Object.entries(active.tokens || {})) document.body.style.setProperty(name, value);
+    for (const listener of [...listeners]) listener(this.getTheme());
+  },
+  on(event, listener) { if (event !== 'theme/change') throw new Error('unknown event'); listeners.add(listener); return () => listeners.delete(listener); },
+};
+const ctx = {
+  theme: registry,
+  on: registry.on.bind(registry),
+  effect(fn) { return fn(); },
+  slots: {
+    inject(name, factory) { if (name !== 'shell.overlay') throw new Error('unexpected slot ' + name); const registration = factory(); window.__rootComponent = registration.component; return () => {}; },
+    register(definition) { return { definition, component: definition.component }; },
+  },
+};
+// register() receives (definition, component); adapt it to our mini renderer.
+const originalInject = ctx.slots.inject;
+ctx.slots.inject = (name, factory) => {
+  ctx.slots.register = (definition, component) => ({ definition, component });
+  return originalInject(name, factory);
+};
+const plugin = window.__loadedDefinition.factory(id => {
+  if (id === 'react') return MiniReact;
+  if (id === 'react-dom') return MiniReactDOM;
+  throw new Error('unexpected require ' + id);
+});
+const mount = document.createElement('div');
+mount.id = 'toolbar-mount';
+mount.style.display = 'contents';
+document.querySelector('[data-shell-overlay]').appendChild(mount);
+const params = new URLSearchParams(location.search);
+if (params.get('readme') === '1') {
+  // Illustrative Windows caption for README renders only; never set by the plugin.
+  const rootStyle = document.documentElement.style;
+  const collapsed = params.get('collapsed') === '1';
+  document.documentElement.dataset.windowsPreview = '';
+  document.documentElement.dataset.windowsTitlebar = '';
+  rootStyle.setProperty('--dsh-windows-titlebar-height', '40px');
+  rootStyle.setProperty('--dsh-windows-menu-start', collapsed ? '84px' : '48px');
+  if (collapsed) {
+    document.getElementById('app').classList.add('is-collapsed');
+    rootStyle.setProperty('--tb-menu-1', '102px');
+    rootStyle.setProperty('--tb-menu-2', '150px');
+  }
+}
+plugin.apply(ctx);
+render();
+window.__ready = true;
+const wait = async () => { await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); };
+(async () => {
+  if (params.get('open') === '1') { document.querySelector('.ag-capsule').click(); await wait(); }
+  if (params.get('audit') === '1') {
+    // The headless DOM dump happens at animation frame zero. Freeze only the
+    // entrance animation so measured geometry/styles are the settled values.
+    const freeze = document.createElement('style');
+    freeze.textContent = '.ag-panel { animation: none !important; }';
+    document.head.appendChild(freeze);
+    await wait();
+    const rect = element => { const r = element.getBoundingClientRect(); return { x: +r.x.toFixed(1), y: +r.y.toFixed(1), width: +r.width.toFixed(1), height: +r.height.toFixed(1), right: +r.right.toFixed(1), bottom: +r.bottom.toFixed(1) }; };
+    const audit = {
+      viewport: [innerWidth, innerHeight], dpr: devicePixelRatio,
+      root: rect(document.querySelector('.ag-root')), capsule: rect(document.querySelector('.ag-capsule')),
+      panel: rect(document.querySelector('.ag-panel')), heading: rect(document.querySelector('.ag-title')),
+      reset: rect(document.querySelector('.ag-reset')),
+      swatches: [...document.querySelectorAll('.ag-swatch')].map(element => ({ label: element.title, rect: rect(element), textOverflow: element.scrollWidth > element.clientWidth })),
+      range: rect(document.querySelector('.ag-range')), scale: rect(document.querySelector('.ag-scale')),
+      hostHeader: rect(document.querySelector('.an3WzG_header')),
+      hostComposer: rect(document.querySelector('[data-composer-card]')),
+      titleColor: getComputedStyle(document.querySelector('.ag-title')).color,
+      capsuleBackground: getComputedStyle(document.querySelector('.ag-capsule')).backgroundImage,
+      capsuleBackdrop: getComputedStyle(document.querySelector('.ag-capsule')).backdropFilter,
+      panelBackdrop: getComputedStyle(document.querySelector('.ag-panel')).backdropFilter,
+      panelAnimation: getComputedStyle(document.querySelector('.ag-panel')).animationName,
+      panelOpacity: getComputedStyle(document.querySelector('.ag-panel')).opacity,
+      captionDisplay: getComputedStyle(document.querySelector('.ag-caption')).display,
+      hostHeaderPaddingRight: getComputedStyle(document.querySelector('.an3WzG_header')).paddingRight,
+      rootStyles: { top: getComputedStyle(document.querySelector('.ag-root')).top, right: getComputedStyle(document.querySelector('.ag-root')).right, zIndex: getComputedStyle(document.querySelector('.ag-root')).zIndex, pointerEvents: getComputedStyle(document.querySelector('.ag-root')).pointerEvents },
+      swatchNames: [...document.querySelectorAll('.ag-swatch-name')].map(element => ({ text: element.textContent, clipped: element.scrollWidth > element.clientWidth, rect: rect(element) })),
+      fonts: { ui: getComputedStyle(document.querySelector('.ag-title')).fontFamily, titleSize: getComputedStyle(document.querySelector('.ag-title')).fontSize },
+      overflow: [...document.querySelectorAll('.ag-root *')].filter(element => { const r = element.getBoundingClientRect(); return r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight; }).map(element => element.className || element.tagName),
+    };
+    const output = document.createElement('pre'); output.id = 'audit'; output.hidden = true; output.textContent = JSON.stringify(audit); document.body.appendChild(output);
+  }
+  if (params.get('selftest') === '1') {
+    const result = [];
+    const check = (name, condition, detail = '') => result.push(`${condition ? 'PASS' : 'FAIL'} ${name}${detail ? ' :: ' + detail : ''}`);
+    const capsule = () => document.querySelector('.ag-capsule');
+    const panel = () => document.querySelector('.ag-panel');
+    check('mounts capsule at shell overlay', !!capsule() && capsule().getAttribute('aria-expanded') === 'false');
+    check('toolbar is portalled to body above elevated host surfaces', document.querySelector('.ag-root')?.parentElement === document.body && getComputedStyle(document.querySelector('.ag-root')).position === 'fixed' && getComputedStyle(document.querySelector('.ag-root')).zIndex === '80', `${document.querySelector('.ag-root')?.parentElement?.tagName} ${getComputedStyle(document.querySelector('.ag-root')).position} z=${getComputedStyle(document.querySelector('.ag-root')).zIndex}`);
+    check('closed state has no dialog', !panel());
+    capsule().click(); await wait();
+    check('capsule opens dialog', !!panel() && capsule().getAttribute('aria-expanded') === 'true');
+    check('six palette swatches rendered', document.querySelectorAll('.ag-swatch').length === 6);
+    const pressed = () => [...document.querySelectorAll('.ag-swatch')].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.title);
+    check('abyss selected by default', pressed().length === 1 && pressed()[0].startsWith('深渊蓝'), pressed().join(','));
+    const range = () => document.querySelector('.ag-range');
+    check('opacity range bounds 40..90 default 68', range().min === '40' && range().max === '90' && range().value === '68', `${range().min}..${range().max} default ${range().value}`);
+    const reset = () => document.querySelector('.ag-reset');
+    check('reset disabled at defaults', reset().disabled);
+    [...document.querySelectorAll('.ag-swatch')].find(b => b.title.startsWith('星云紫')).click(); await wait();
+    check('swatch changes live theme to nebula', document.body.dataset.agPreset === 'nebula' && registry.preference === 'aurora-glass-nebula');
+    check('nebula native tokens reach body', document.body.style.getPropertyValue('--dsw-alias-button-primary-fill').toLowerCase() === '#6962ff');
+    check('capsule label follows preset', pressed()[0].startsWith('星云紫') && capsule().textContent.includes('星云紫'), pressed().join(','));
+    check('reset enabled after change', !reset().disabled);
+    range().value = '42'; range().dispatchEvent(new Event('input', { bubbles: true })); await wait();
+    check('slider updates opacity output', document.querySelector('.ag-percent').textContent === '42%', document.querySelector('.ag-percent').textContent);
+    check('slider updates capsule and body variable', capsule().textContent.includes('42%') && document.body.style.getPropertyValue('--ag-opacity') === '0.42');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await wait();
+    check('Escape closes panel', !panel() && capsule().getAttribute('aria-expanded') === 'false');
+    capsule().click(); await wait();
+    document.body.dispatchEvent(new Event('pointerdown', { bubbles: true })); await wait();
+    check('outside pointerdown closes panel', !panel());
+    capsule().click(); await wait();
+    reset().click(); await wait();
+    check('reset returns abyss + 68%', document.body.dataset.agPreset === 'abyss' && document.body.style.getPropertyValue('--ag-opacity') === '0.68' && capsule().textContent.includes('68%'));
+    check('reset disabled again', reset().disabled);
+    registry.setTheme('light'); await wait();
+    check('external stock selection reasserts custom theme', registry.preference === 'aurora-glass-abyss' && document.body.dataset.agPreset === 'abyss');
+    check('no uncaught page errors', !window.__pageError, window.__pageError || '');
+    document.getElementById('results').textContent = result.join('\n');
+    document.documentElement.dataset.selftest = result.every(line => line.startsWith('PASS')) ? 'passed' : 'failed';
+  }
+})();
+</script>
+</body>
+</html>
