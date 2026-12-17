@@ -10,17 +10,31 @@ const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
 const bundle = await readFile(path.join(root, 'client.js'), 'utf8');
 const host = await readFile(path.join(root, 'index.js'), 'utf8');
 const css = await readFile(path.join(root, 'src/client/styles.css'), 'utf8');
+const patch = await readFile(path.join(root, 'cordis.patch.yml'), 'utf8');
+const license = await readFile(path.join(root, 'LICENSE'), 'utf8');
 
 for (const locale of ['zh', 'en']) {
   const data = JSON.parse(await readFile(path.join(root, 'locale', `${locale}.json`), 'utf8'));
   expect(data.meta?.title && data.meta?.description, `locale/${locale}.json meta is incomplete`);
 }
-for (const file of ['README.md', 'cordis.patch.yml', 'icon.svg', 'index.js', 'client.js']) {
+for (const file of ['README.md', 'LICENSE', 'cordis.patch.yml', 'icon.svg', 'index.js', 'client.js']) {
   try { await stat(path.join(root, file)); } catch { failures.push(`missing package file ${file}`); }
 }
+expect(pkg.name === 'dsh-aurora-glass', 'package name is not the published dsh-aurora-glass identity');
+expect(pkg.private !== true && pkg.publishConfig?.access !== 'restricted', 'package metadata still marks the release as private');
+expect(pkg.version === '1.0.0' && pkg.license === 'MIT', 'package version or license is unexpected');
+expect(pkg.description.includes('渊光 Aurora Glass') && pkg.description.includes('DeepSeek Harness'), 'package description does not identify the brand and target host');
+expect(pkg.description === pkg.description.trim(), 'package description has surrounding whitespace');
+expect(license.includes('MIT License') && /Copyright \(c\) 2026 hucker/.test(license), 'LICENSE is not the project MIT license');
+expect(pkg.author?.name === 'hucker' && pkg.author?.url === 'https://github.com/huckers', 'package author does not match the repository owner');
+expect(pkg.homepage === 'https://github.com/huckers/dsh-aurora-glass#readme', 'package homepage does not point to the GitHub README');
+expect(pkg.repository?.url === 'git+https://github.com/huckers/dsh-aurora-glass.git' && pkg.bugs?.url === 'https://github.com/huckers/dsh-aurora-glass/issues', 'repository or issues metadata is not canonical');
+expect(pkg.keywords.includes('deepseek-harness') && pkg.keywords.includes('dsh-plugin') && pkg.keywords.includes('ui-theme'), 'package discovery keywords are incomplete');
+expect(pkg.engines?.dsh === '^0.3.0-rc.3', 'engines.dsh does not start at the verified DSH runtime version');
 expect(pkg.dsh?.bundle?.patch === './cordis.patch.yml', 'package.json is missing the bundle patch');
+expect(patch.includes('- id: dsh-aurora-glass') && patch.includes("name: 'dsh-aurora-glass'"), 'cordis patch does not insert the published bundle id');
 expect(pkg.exports['./client'] === './client.js', 'package.json does not export ./client');
-expect(pkg.files.includes('client.js') && pkg.files.includes('icon.svg'), 'package.json files misses runtime assets');
+expect(pkg.files.includes('client.js') && pkg.files.includes('icon.svg') && pkg.files.includes('LICENSE'), 'package.json files misses runtime or legal assets');
 expect(/export function apply/.test(host), 'index.js does not export apply');
 const icon = await stat(path.join(root, 'icon.svg'));
 expect(icon.size > 0 && icon.size <= 256 * 1024, 'icon.svg has an invalid size');
@@ -31,7 +45,8 @@ for (const name of ['client.js', 'index.js']) {
 }
 
 // ----- A small DOM/theme host used to exercise the real bundled factory. -----
-const STORAGE_KEY = 'dsh-ui-aurora-glass.settings.v1';
+const STORAGE_KEY = 'dsh-aurora-glass.settings.v1';
+const LEGACY_STORAGE_KEY = 'dsh-ui-aurora-glass.settings.v1';
 const memoryStorage = (initial = {}) => {
   const data = new Map(Object.entries(initial));
   return {
@@ -176,7 +191,7 @@ if (plugin && !reactFactoryError) {
     const { body } = app.document;
     const style = app.document.elements[0];
     const registration = app.registrations[0];
-    expect(style?.id === 'dsh-ui-aurora-glass-styles' && !style.removed, 'stylesheet element was not mounted');
+    expect(style?.id === 'dsh-aurora-glass-styles' && !style.removed, 'stylesheet element was not mounted');
     expect(body.dataset.dshAurora === 'active' && body.dataset.agPreset === 'abyss', 'defaults are not active + abyss');
     expect(body.style.getPropertyValue('--ag-opacity') === '0.68', 'default glass opacity is not 0.68');
     expect(registry.preference === 'aurora-glass-abyss', 'default did not select aurora-glass-abyss');
@@ -255,6 +270,16 @@ if (plugin && !reactFactoryError) {
     expect(registry4.preference === 'aurora-glass-abyss', 'host without theme/change did not receive the initial paint');
     app4.cleanup();
     expect(registry4.preference === 'dark', 'host without theme/change was not restored');
+
+    // Existing v1 choices from the former @local working name survive the rename.
+    const migrated = memoryStorage({ [LEGACY_STORAGE_KEY]: JSON.stringify({ preset: 'nebula', opacity: 52 }) });
+    const registry5 = new ThemeRegistry('dark');
+    const app5 = boot(registry5, migrated);
+    expect(app5.document.body.dataset.agPreset === 'nebula' && app5.document.body.style.getPropertyValue('--ag-opacity') === '0.52', 'legacy appearance was not restored after the package rename');
+    expect(registry5.preference === 'aurora-glass-nebula', 'legacy appearance did not select its theme');
+    expect(migrated.getItem(LEGACY_STORAGE_KEY) === null && JSON.parse(migrated.getItem(STORAGE_KEY)).preset === 'nebula', 'legacy appearance was not migrated to the canonical storage key');
+    app5.cleanup();
+    expect(registry5.preference === 'dark', 'legacy-migrated appearance did not restore its stock baseline');
   } catch (error) {
     failures.push(`runtime check threw: ${error.stack || error.message}`);
   }
@@ -335,4 +360,4 @@ if (failures.length) {
   process.stderr.write(`Aurora Glass checks failed:\n- ${failures.join('\n- ')}\n`);
   process.exit(1);
 }
-process.stdout.write('Aurora Glass checks passed: manifest, locales, icon, ESM, bundled factory, theme lifecycle, six preset token/CSS pairs, opacity clamping, persistence and fallback.\n');
+process.stdout.write('Aurora Glass checks passed: release metadata, manifest, locales, icon, ESM, bundled factory, theme lifecycle, six preset token/CSS pairs, opacity clamping, persistence, legacy migration and fallback.\n');

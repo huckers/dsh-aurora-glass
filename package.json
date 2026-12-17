@@ -1,10 +1,34 @@
 {
-  "name": "@local/dsh-ui-aurora-glass",
+  "name": "dsh-aurora-glass",
   "version": "1.0.0",
-  "private": true,
   "type": "module",
-  "description": "渊光 Aurora Glass — deep-sea frosted glass theme for DeepSeek Harness, with six palettes and live glass opacity control.",
+  "description": "渊光 Aurora Glass — a deep-sea frosted-glass UI theme for DeepSeek Harness with six palettes and live glass opacity control.",
   "license": "MIT",
+  "author": {
+    "name": "hucker",
+    "url": "https://github.com/huckers"
+  },
+  "homepage": "https://github.com/huckers/dsh-aurora-glass#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/huckers/dsh-aurora-glass.git"
+  },
+  "bugs": {
+    "url": "https://github.com/huckers/dsh-aurora-glass/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "ui-theme",
+    "theme",
+    "frosted-glass",
+    "glassmorphism",
+    "aurora-glass"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -17,6 +41,7 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
+    "LICENSE",
     "README.md",
     "src/client/*",
     "scripts/*",

@@ -9,7 +9,7 @@ const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
 
 const banner = [
   '/*',
-  ' * Aurora Glass · 渊光 — generated client bundle. Do not edit directly.',
+  ' * 渊光 Aurora Glass — generated client bundle for dsh-aurora-glass.',
   ' * Source: src/client/runtime.js + src/client/styles.css · Build: npm run build',
   ' */',
 ].join('\n');

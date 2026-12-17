@@ -8,8 +8,11 @@ const { createPortal } = require('react-dom');
 const h = React.createElement;
 const { useState, useEffect, useRef, useSyncExternalStore } = React;
 
-const STORAGE_KEY = 'dsh-ui-aurora-glass.settings.v1';
-const STYLE_ID = 'dsh-ui-aurora-glass-styles';
+const STORAGE_KEY = 'dsh-aurora-glass.settings.v1';
+// Pre-1.0 local builds used the package's former working name. Read it once,
+// then saveSettings migrates the choice to STORAGE_KEY on the first mount.
+const LEGACY_STORAGE_KEY = 'dsh-ui-aurora-glass.settings.v1';
+const STYLE_ID = 'dsh-aurora-glass-styles';
 const THEME_PREFIX = 'aurora-glass-';
 const PANEL_ID = 'ag-appearance-panel';
 const SLIDER_ID = 'ag-opacity-range';
@@ -75,7 +78,9 @@ function normalizeSettings(value) {
 
 function readSettings() {
   try {
-    return normalizeSettings(JSON.parse(window.localStorage.getItem(STORAGE_KEY) || 'null'));
+    const storage = window.localStorage;
+    const raw = storage.getItem(STORAGE_KEY) ?? storage.getItem(LEGACY_STORAGE_KEY);
+    return normalizeSettings(JSON.parse(raw || 'null'));
   } catch {
     return normalizeSettings(null);
   }
@@ -83,7 +88,9 @@ function readSettings() {
 
 function saveSettings(settings) {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+    const storage = window.localStorage;
+    storage.setItem(STORAGE_KEY, JSON.stringify(settings));
+    storage.removeItem(LEGACY_STORAGE_KEY);
   } catch {
     // A locked-down webview may reject storage; appearance still works for this session.
   }
@@ -412,6 +419,7 @@ function apply(ctx) {
     }));
 
     let settings = readSettings();
+    saveSettings(settings);
     const subscribers = new Set();
     let disposed = false;
     let syncing = false;
@@ -529,7 +537,7 @@ function apply(ctx) {
       delete body.dataset.dshAurora;
       style.remove();
     };
-  }, 'ui-aurora-glass: theme, material styles, toolbar and persistence');
+  }, 'dsh-aurora-glass: theme, material styles, toolbar and persistence');
 }
 
 return { inject: ['slots', 'theme'], apply };
